@@ -1,0 +1,96 @@
+{
+  "platform": "bilibili",
+  "bvid": "BV1Zj1uzHEe3",
+  "content_id": "BV1Zj1uzHEe3",
+  "page_no": 1,
+  "aid": 117694619719830,
+  "cid": 44001987349,
+  "title": "哔哩哔哩 (゜-゜)つロ 干杯~-bilibil",
+  "series_title": "哔哩哔哩 (゜-゜)つロ 干杯~-bilibil",
+  "up": "阿莫古斯a",
+  "up_mid": 1066164065,
+  "duration": 38,
+  "duration_str": "00:38",
+  "pubdate": "2026-11-28",
+  "desc": "-",
+  "tname": "",
+  "tags": [
+    "娱乐",
+    "原创",
+    "可爱",
+    "绘画",
+    "22娘",
+    "绘画过程",
+    "新人",
+    "指绘",
+    "2233",
+    "b站"
+  ],
+  "cover": "http://i1.hdslb.com/bfs/archive/bfaeb2ad0cd1215a05366016283aba9c78b93ad1.jpg",
+  "stats": {
+    "view": 360,
+    "danmaku": 0,
+    "reply": 11,
+    "like": 19
+  },
+  "outline": [
+    {
+      "page": 1,
+      "part": "studio_video_1795877348105",
+      "duration": "00:38"
+    }
+  ],
+  "pages_count": 1,
+  "subtitle": null,
+  "danmaku": {
+    "total": 0,
+    "sampled": 0,
+    "items": []
+  },
+  "comments": {
+    "total": 10,
+    "items": [
+      {
+        "user": "牢劉游戏",
+        "text": "[拜年纪2022_比心][拜年纪2022_比心][拜年纪2022_比心]",
+        "like": 2,
+        "rcount": 3
+      },
+      {
+        "user": "Iron-God",
+        "text": "kawaii",
+        "like": 1,
+        "rcount": 0
+      },
+      {
+        "user": "一只欠揍的土豆",
+        "text": "如此之萌[蓝莓粉薄荷表情包_卡密]",
+        "like": 1,
+        "rcount": 2
+      },
+      {
+        "user": "新条茜x",
+        "text": "质量好高！支持up~",
+        "like": 1,
+        "rcount": 0
+      },
+      {
+        "user": "阿莫古斯a",
+        "text": "感觉评论区里的人好像都互相认识（",
+        "like": 0,
+        "rcount": 0
+      }
+    ],
+    "pinned": []
+  },
+  "watch_url": "https://www.bilibili.com/video/BV1Zj1uzHEe3",
+  "fetched_at": "2026-12-01 23:41:10",
+  "_subject": {
+    "name": "设计与艺术",
+    "confidence": 0.46,
+    "matched": [
+      "绘画"
+    ],
+    "alternatives": []
+  }
+}

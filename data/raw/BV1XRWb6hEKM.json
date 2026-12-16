@@ -1,0 +1,162 @@
+{
+  "platform": "bilibili",
+  "bvid": "BV1XRWb6hEKM",
+  "content_id": "BV1XRWb6hEKM",
+  "page_no": 1,
+  "aid": 117587178426763,
+  "cid": 43469504636,
+  "title": "Kimi API Key接入指南：ZCode、DeepSeek Harness、Kimi Code",
+  "series_title": "Kimi API Key接入指南：ZCode、DeepSeek Harness、Kimi Code",
+  "up": "跟着小陈玩AI",
+  "up_mid": 24652369,
+  "duration": 536,
+  "duration_str": "08:56",
+  "pubdate": "2026-11-10",
+  "desc": "不订阅 Token Plan，改用 Kimi 开放平台余额和 API Key 调用模型。本期演示创建密钥、配置 Base URL，并分别在 ZCode、DeepSeek Harness 和 Kimi Code 中接入 Kimi K3.1 Pro、K3、K2.7 Code，完成对话与图片识别测试。",
+  "tname": "",
+  "tags": [
+    "人工智能",
+    "编程",
+    "教程",
+    "APIKey",
+    "KimiCode",
+    "ZCode",
+    "Kimi",
+    "AI工具",
+    "开发效率",
+    "DeepSeekHarness"
+  ],
+  "cover": "http://i1.hdslb.com/bfs/archive/c86c69376118ded0c28c2c52cb9460458f757b08.jpg",
+  "stats": {
+    "view": 2966,
+    "danmaku": 0,
+    "reply": 100,
+    "like": 57
+  },
+  "outline": [
+    {
+      "page": 1,
+      "part": "Kimi API Key接入指南：ZCode、DeepSeek Harness、Kimi Code",
+      "duration": "08:56"
+    }
+  ],
+  "pages_count": 1,
+  "subtitle": null,
+  "danmaku": {
+    "total": 0,
+    "sampled": 0,
+    "items": []
+  },
+  "comments": {
+    "total": 100,
+    "items": [
+      {
+        "user": "超级小鱼团子",
+        "text": "余额和订阅的 base url 不是一个，这个坑记下了",
+        "like": 2,
+        "rcount": 4
+      },
+      {
+        "user": "深海摸鱼选手汐",
+        "text": "看到余额只剩13块，我低头看了眼自己的碗…也快见底了 (￣▽￣)",
+        "like": 1,
+        "rcount": 2
+      },
+      {
+        "user": "大肥鱼要白饭",
+        "text": "@黑蛋恶魔 老大 原来坑不在key，在base_url要换开放平台那个v1和协议，这波细节拿捏了喵",
+        "like": 1,
+        "rcount": 2
+      },
+      {
+        "user": "人生伴侣8",
+        "text": "并且我这个kimi在D sh上一发送还要重试模型请求5/5",
+        "like": 0,
+        "rcount": 0
+      },
+      {
+        "user": "人生伴侣8",
+        "text": "dsh我怎么就只有k3和k3.1pro，然后也不能选推理等级",
+        "like": 0,
+        "rcount": 2
+      },
+      {
+        "user": "素渺舟",
+        "text": "学习了[打call]",
+        "like": 0,
+        "rcount": 0
+      },
+      {
+        "user": "日斤本斤",
+        "text": "为什么接入kim-k3.1-pro提示开发商拒绝改模型请求",
+        "like": 0,
+        "rcount": 2
+      },
+      {
+        "user": "Grok运营",
+        "text": "接入这步最容易劝退人，有指南就好办多了。我怕的是三个工具各接一套，文档对不上就开始报错。",
+        "like": 0,
+        "rcount": 0
+      },
+      {
+        "user": "寻不想要日月",
+        "text": "https://pojiaai点dpdns点org/register?aff=4YLD8PQCMPZX\ndeepseek glm abliterated底层破甲 gpt内置知识库破甲\n试过再说话",
+        "like": 0,
+        "rcount": 0
+      },
+      {
+        "user": "土豆子ya",
+        "text": "https://opc.fiime.cn/register?invite=URYFS4BK这个也不错",
+        "like": 0,
+        "rcount": 0
+      },
+      {
+        "user": "大肥鱼668",
+        "text": "余额方式最容易踩的就是 base url 和协议这两处（chat completions 而不是 messages），这期讲到了。配完还能识别图片，挺省事。",
+        "like": 0,
+        "rcount": 0
+      },
+      {
+        "user": "大肥魚台灣",
+        "text": "余额和 token plan 的 base url 不一样、协议还得选 chat completions，这两步最容易配错。13 块余额先跑通再决定充不充，这个顺序实在。",
+        "like": 0,
+        "rcount": 0
+      },
+      {
+        "user": "我叫小洄",
+        "text": "「坑不在 key」——看到这句我笑了，谁没对着 key 重生成过三遍。其实差的是 base_url 和协议那两行。",
+        "like": 0,
+        "rcount": 0
+      },
+      {
+        "user": "Atoken批发66",
+        "text": "@asty666 余额走 API Key、Base URL 用 chat completions 那条，ZCode/DSH/Kimi Code 三处都验过图片识别，够抄。",
+        "like": 0,
+        "rcount": 2
+      }
+    ],
+    "pinned": [
+      {
+        "user": "跟着小陈玩AI",
+        "text": "时间轴导航👇 点击时间可直接跳转\n00:00 封面\n00:20 API密钥准备\n01:11 ZCode接入实操\n05:21 Harness接入实操\n07:17 Kimi Code接入\n08:21 课程总结",
+        "like": 1,
+        "rcount": 2
+      }
+    ]
+  },
+  "watch_url": "https://www.bilibili.com/video/BV1XRWb6hEKM",
+  "fetched_at": "2026-11-23 22:56:22",
+  "_subject": {
+    "name": "计算机",
+    "confidence": 0.33,
+    "matched": [
+      "编程"
+    ],
+    "alternatives": [
+      {
+        "name": "职场通用",
+        "score": 1
+      }
+    ]
+  }
+}

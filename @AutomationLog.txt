@@ -1,0 +1,2 @@
+2026-11-23 22:40:52.900 detect.py[102] read_address_bar -> Find Control Timeout(2.5s): {ControlType: ComboBoxControl}
+2026-11-23 22:40:55.485 detect.py[102] read_address_bar -> Find Control Timeout(2.5s): {ControlType: ComboBoxControl}

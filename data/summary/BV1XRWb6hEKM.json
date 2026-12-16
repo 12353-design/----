@@ -1,0 +1,98 @@
+{
+  "bvid": "BV1XRWb6hEKM",
+  "subject": {
+    "name": "计算机",
+    "is_new": false,
+    "confidence": 0.5
+  },
+  "generated_by": "local_rules",
+  "one_liner": "Kimi API Key接入指南：ZCode、DeepSee… · 简介与评论实录要点",
+  "overview": "本期《Kimi API Key接入指南：ZCode、DeepSeek Harness、Kimi Code》时长 08:56，UP 主 跟着小陈玩AI，采集弹幕 0 条、评论 100 条。笔记主体来自简介与评论。 视频简介：不订阅 Token Plan，改用 Kimi 开放平台余额和 API Key 调用模型。本期演示创建密钥、配置 Base URL，并分别在 ZCode、DeepSeek Harness 和 Kimi Code 中接入 K 最高赞评论认为：余额和订阅的 base url 不是一个，这个坑记下了 说明：本笔记由本地规则引擎生成（WorkBuddy 未运行），按时间轴直接摘录原文，不含模型归纳；如需概念解释与知识串联，请在 WorkBuddy 中重新生成。",
+  "key_points": [
+    {
+      "name": "不订阅 Token Plan",
+      "explain": "不订阅 Token Plan，改用 Kimi 开放平台余额和 API Key 调用模型。本期演示创建密钥、配置 Base URL，并分别在 ZCode、DeepSeek Harness 和 Kimi Code 中接入 Kimi K3.1 Pro、K3、K2.7 Code，完成对话与图片识别测试。",
+      "timestamp": "00:00",
+      "branch": "课堂实录"
+    }
+  ],
+  "timeline": [
+    {
+      "range": "00:00-08:56",
+      "topic": "整段视频",
+      "points": [
+        "不订阅 Token Plan，改用 Kimi 开放平台余额和 API Key 调用模型。本期演示创建密钥、配置 Base URL，并分别在 "
+      ]
+    }
+  ],
+  "terms": [],
+  "danmaku": {
+    "hot_words": [],
+    "mood": "情绪中性，以跟练记录为主",
+    "samples": []
+  },
+  "comments": {
+    "consensus": [
+      "余额和订阅的 base url 不是一个，这个坑记下了",
+      "看到余额只剩13块，我低头看了眼自己的碗…也快见底了 (￣▽￣)",
+      "@黑蛋恶魔 老大 原来坑不在key，在base_url要换开放平台那个v1和协议，这波细节拿捏了喵"
+    ],
+    "controversy": [
+      "「坑不在 key」——看到这句我笑了，谁没对着 key 重生成过三遍。其实差的是 base_url 和协议那两行。"
+    ],
+    "samples": [
+      {
+        "text": "余额和订阅的 base url 不是一个，这个坑记下了",
+        "like": 2
+      },
+      {
+        "text": "看到余额只剩13块，我低头看了眼自己的碗…也快见底了 (￣▽￣)",
+        "like": 1
+      },
+      {
+        "text": "@黑蛋恶魔 老大 原来坑不在key，在base_url要换开放平台那个v1和协议，这波细节拿捏了喵",
+        "like": 1
+      },
+      {
+        "text": "并且我这个kimi在D sh上一发送还要重试模型请求5/5",
+        "like": 0
+      }
+    ]
+  },
+  "path": [
+    {
+      "stage": "第 1 步 · 通读时间轴",
+      "goal": "把握整体结构",
+      "action": "先看「三、时间轴逐段精讲」，建立段落印象，不要一上来抠细节。"
+    },
+    {
+      "stage": "第 2 步 · 挑重点段",
+      "goal": "定位真正需要精看的部分",
+      "action": "按知识点列表逐个回看原视频对应位置。"
+    },
+    {
+      "stage": "第 3 步 · 跟练要点",
+      "goal": "把别人的坑变成自己的经验",
+      "action": "把「二、核心知识点」里提到的细节，回到视频里自己复现一遍。"
+    },
+    {
+      "stage": "第 4 步 · 用评论验证",
+      "goal": "补齐盲区",
+      "action": "读评论区的共识与争议，与自己的理解冲突处即为复习重点。"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "00:00 处讲了什么？",
+      "a": "不订阅 Token Plan，改用 Kimi 开放平台余额和 API Key 调用模型。本期演示创建密钥、配置 Base URL，并分别在 ZCode、DeepSeek Harness 和 Kimi Code 中接入 Kimi K3.1 P"
+    }
+  ],
+  "further": [
+    "平台标签：人工智能",
+    "平台标签：编程",
+    "平台标签：教程",
+    "平台标签：APIKey",
+    "平台标签：KimiCode",
+    "平台标签：ZCode"
+  ]
+}

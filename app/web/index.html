@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>课程助手 · 控制台</title>
+<style>
+  :root{
+    --bg:#f6f7f6; --card:#ffffff; --ink:#1f2321; --muted:#6b7270; --line:rgba(31,35,33,.09);
+    --accent:#0f6e56; --accent-soft:#e1f5ee; --warn:#b06a1a; --warn-soft:#fdf1e0;
+    --err:#a32d2d; --err-soft:#fbeaea; --new:#185fa5; --new-soft:#e6f1fb;
+    --r:14px; --shadow:0 1px 2px rgba(31,35,33,.04),0 8px 24px -18px rgba(31,35,33,.25);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink); font:14px/1.6 "Microsoft YaHei","PingFang SC",-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:26px 22px 60px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{width:38px;height:38px;border-radius:11px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:17px;font-weight:600}
+  h1{font-size:18px;margin:0;font-weight:600;letter-spacing:.2px}
+  .sub{color:var(--muted);font-size:12.5px;margin-top:1px}
+  .head-right{display:flex;align-items:center;gap:14px}
+  .pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;font-size:12.5px;border:1px solid var(--line);background:var(--card)}
+  .dot{width:7px;height:7px;border-radius:50%;background:#b4b2a9}
+  .dot.on{background:var(--accent);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(15,110,86,.35)}50%{opacity:.75;box-shadow:0 0 0 5px rgba(15,110,86,0)}}
+  .switch{position:relative;width:52px;height:29px;border-radius:999px;background:#d8dbd9;border:none;cursor:pointer;transition:background .18s;padding:0}
+  .switch.on{background:var(--accent)}
+  .switch i{position:absolute;top:3px;left:3px;width:23px;height:23px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  .switch.on i{transform:translateX(23px)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+  .card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .card-t{font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:8px}
+  .card-t .bar{width:3px;height:14px;border-radius:2px;background:var(--accent)}
+  .card-b{padding:14px 18px}
+  .controls{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding:16px 18px}
+  .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .label{color:var(--muted);font-size:12.5px;margin-right:2px}
+  .seg{display:inline-flex;background:#f0f2f1;border-radius:10px;padding:3px;gap:2px}
+  .seg button{border:none;background:transparent;color:var(--muted);font:inherit;font-size:12.5px;padding:5px 11px;border-radius:8px;cursor:pointer;transition:.15s}
+  .seg button:hover{color:var(--ink)}
+  .seg button.active{background:#fff;color:var(--accent);font-weight:600;box-shadow:0 1px 2px rgba(31,35,33,.12)}
+  .btn{border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:13px;padding:8px 15px;border-radius:10px;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:7px}
+  .btn:hover{border-color:rgba(15,110,86,.4);color:var(--accent)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{filter:brightness(1.08);color:#fff}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .btn.sm{padding:5px 11px;font-size:12px;border-radius:8px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+  .stat{padding:14px 16px}
+  .stat b{display:block;font-size:22px;font-weight:600;letter-spacing:-.5px;line-height:1.2}
+  .stat span{color:var(--muted);font-size:12px}
+  .grid{display:grid;grid-template-columns:1.45fr 1fr;gap:14px;align-items:start}
+  .col{display:flex;flex-direction:column;gap:14px}
+  .now{display:flex;align-items:center;gap:10px;padding:11px 18px;background:#fafbfa;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  .now strong{color:var(--ink);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%}
+  .kv{display:flex;gap:16px;margin-left:auto;font-variant-numeric:tabular-nums}
+  .events{max-height:300px;overflow:auto;padding:6px 0}
+  .ev{display:flex;gap:10px;padding:7px 18px;font-size:12.5px;align-items:flex-start}
+  .ev:hover{background:#fafbfa}
+  .ev .t{color:#9aa09e;font-variant-numeric:tabular-nums;font-size:11.5px;padding-top:1px;min-width:52px}
+  .ev .m{flex:1;color:#3b423f;word-break:break-word}
+  .ev .lv{width:6px;height:6px;border-radius:50%;margin-top:7px;flex:none;background:#c3c8c6}
+  .ev.new .lv{background:var(--new)} .ev.new .m{color:var(--new)}
+  .ev.note .lv{background:var(--accent)} .ev.note .m{color:var(--accent);font-weight:500}
+  .ev.error .lv{background:var(--err)} .ev.error .m{color:var(--err)}
+  .ev.silent .m{color:#8d9391}
+  .empty{color:var(--muted);font-size:12.5px;text-align:center;padding:26px 10px}
+  .item{display:flex;gap:10px;align-items:center;padding:11px 18px;border-top:1px solid var(--line);cursor:pointer;transition:.15s}
+  .item:hover{background:#fafbfa}
+  .item.sel{background:var(--accent-soft)}
+  .item .tt{flex:1;min-width:0}
+  .item .tt b{display:block;font-weight:500;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .item .tt span{color:var(--muted);font-size:11.5px}
+  .tag{font-size:11px;padding:2px 8px;border-radius:999px;background:#f0f2f1;color:var(--muted);white-space:nowrap}
+  .tag.g{background:var(--accent-soft);color:var(--accent)}
+  .tag.b{background:var(--new-soft);color:var(--new)}
+  pre.brief{margin:0;padding:14px 18px;max-height:280px;overflow:auto;font:12px/1.65 Consolas,"Cascadia Mono",monospace;color:#3b423f;background:#fafbfa;white-space:pre-wrap;word-break:break-word;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .actions{display:flex;gap:8px;padding:12px 18px;align-items:center}
+  .hint{color:var(--muted);font-size:11.5px}
+  .subj{padding:12px 18px;border-top:1px solid var(--line);cursor:pointer}
+  .subj:hover{background:#fafbfa}
+  .subj .h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .subj .h b{font-weight:500;font-size:13px}
+  .subj .h span{color:var(--muted);font-size:11.5px}
+  .pts{padding:8px 0 2px 0;display:none}
+  .pts.open{display:block}
+  .pt{display:flex;gap:8px;font-size:12px;color:#4a514e;padding:2px 0}
+  .pt i{color:#9aa09e;font-style:normal;font-variant-numeric:tabular-nums;min-width:38px}
+  .foot{color:#9aa09e;font-size:11.5px;text-align:center;margin-top:26px;line-height:1.9}
+  .foot code{background:#eceeed;padding:1px 5px;border-radius:5px;font-size:11px}
+  .foot-actions{display:flex;gap:8px;justify-content:center;margin-bottom:10px}
+  .foot-actions .btn{font-size:12px;padding:7px 14px}
+  #quitBtn:hover{border-color:#d9a19a;color:#b4433a}
+  .offline-bar{display:none;background:#fdece9;color:#b4433a;border-bottom:1px solid #f3c9c2;
+    font-size:12.5px;text-align:center;padding:10px 12px;position:sticky;top:0;z-index:20}
+  body.offline .offline-bar{display:block}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.controls{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="offline-bar">本地服务已断开 · 请重新双击桌面「课程助手」启动</div>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">课</div>
+      <div>
+        <h1>课程助手</h1>
+        <div class="sub">浏览器里的课程 → 学科分类 → 知识地图 → Word 笔记</div>
+      </div>
+    </div>
+    <div class="head-right">
+      <span class="pill"><i class="dot" id="dot"></i><span id="statusText">已停止</span></span>
+      <button class="switch" id="mainSwitch" title="启动 / 停止巡检"><i></i></button>
+    </div>
+  </header>
+
+  <div class="card">
+    <div class="controls">
+      <div class="row">
+        <span class="label">巡检间隔</span>
+        <div class="seg" id="seg">
+          <button data-s="15">15 秒</button>
+          <button data-s="30">30 秒</button>
+          <button data-s="60">1 分钟</button>
+          <button data-s="300">5 分钟</button>
+          <button data-s="600">10 分钟</button>
+        </div>
+        <input id="custom" type="number" min="15" step="5" placeholder="自定义秒"
+               style="width:104px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:12.5px">
+        <label class="row" style="cursor:pointer;margin-left:6px">
+          <input type="checkbox" id="autoSum" style="accent-color:var(--accent);width:15px;height:15px">
+          <span class="label" style="margin:0">发现新视频自动生成笔记</span>
+        </label>
+      </div>
+      <div class="row">
+        <span class="hint">下次巡检：<b id="countdown" style="color:var(--accent);font-variant-numeric:tabular-nums">—</b></span>
+        <button class="btn primary" id="pollBtn">立即巡检</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="card stat"><b id="cVideos">0</b><span>已收录课程</span></div>
+    <div class="card stat"><b id="cNotes">0</b><span>已生成笔记</span></div>
+    <div class="card stat"><b id="cSubjects">0</b><span>学科</span></div>
+    <div class="card stat"><b id="cPoints">0</b><span>知识点</span></div>
+  </div>
+
+  <div class="grid">
+    <div class="col">
+      <div class="card">
+        <div class="card-h">
+          <div class="card-t"><span class="bar"></span>实时轮询</div>
+          <span class="hint" id="lastPoll">—</span>
+        </div>
+        <div class="now">
+          <span>当前窗口</span>
+          <strong id="winTitle">正在读取…</strong>
+          <div class="kv"><span id="winExe"></span></div>
+        </div>
+        <div class="events" id="events"><div class="empty">等待第一次巡检…</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h">
+          <div class="card-t"><span class="bar"></span>实时总结</div>
+          <span class="hint" id="pendHint">—</span>
+        </div>
+        <div id="pending"><div class="empty">暂无待处理内容</div></div>
+        <div id="briefBox" style="display:none">
+          <pre class="brief" id="briefText"></pre>
+          <div class="actions">
+            <button class="btn primary" id="sumBtn">生成本地笔记</button>
+            <span class="hint" id="sumHint">本地规则引擎：不联网、不耗额度，要点摘录自弹幕与评论</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h">
+          <div class="card-t"><span class="bar"></span>最近的笔记</div>
+          <span class="hint">点击直接用 Word 打开</span>
+        </div>
+        <div id="notes"><div class="empty">还没有生成过笔记</div></div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card">
+        <div class="card-h">
+          <div class="card-t"><span class="bar"></span>知识地图</div>
+          <span class="hint">点击学科展开</span>
+        </div>
+        <div id="subjects"><div class="empty">还没有学科</div></div>
+      </div>
+      <div class="card">
+        <div class="card-b">
+          <div style="font-size:12.5px;color:var(--muted);line-height:1.9">
+            <b style="color:var(--ink);font-weight:600;display:block;margin-bottom:6px">它是怎么工作的</b>
+            每轮巡检读取浏览器地址栏拿 BV 号 → 与已收录记录比对 → 新视频才采集弹幕与评论 →
+            归类学科 → 更新知识地图与学习手册 → 渲染 Word。
+            <br>同一视频只处理一次，所以「不是新视频」时它什么都不会说。
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="foot-actions">
+      <button class="btn" id="revealBtn">打开笔记文件夹</button>
+      <button class="btn" id="quitBtn">退出应用</button>
+    </div>
+    本页面由本地服务提供，数据全部留在 <code>课程助手</code> 工作区内 ·
+    快捷键 <code>R</code> 手动巡检 · 关闭这个窗口只是收起界面，巡检仍在后台继续
+  </div>
+</div>
+
+<script>
+let S = null, nextIn = 0, selKey = null, busyKey = null;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function fmtSec(n){
+  n = Math.max(0, Math.round(n));
+  if (n < 60) return n + ' 秒';
+  const m = Math.floor(n / 60), s = n % 60;
+  return s ? `${m} 分 ${s} 秒` : `${m} 分钟`;
+}
+
+async function api(path, body){
+  const opt = body ? {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)} : {};
+  const r = await fetch(path, opt);
+  return r.json();
+}
+
+function render(){
+  if (!S) return;
+  $('dot').className = 'dot' + (S.running ? ' on' : '');
+  $('statusText').textContent = S.running ? (S.busy ? '巡检中…' : '运行中') : '已停止';
+  $('mainSwitch').className = 'switch' + (S.running ? ' on' : '');
+  $('autoSum').checked = !!S.auto_summary;
+
+  document.querySelectorAll('#seg button').forEach(b => {
+    b.classList.toggle('active', Number(b.dataset.s) === S.interval);
+  });
+
+  $('cVideos').textContent = S.counters.videos;
+  $('cNotes').textContent = S.counters.notes;
+  $('cSubjects').textContent = S.counters.subjects;
+  $('cPoints').textContent = S.counters.points;
+
+  $('winTitle').textContent = S.window && S.window.title ? S.window.title : '未检测到浏览器窗口';
+  $('winExe').textContent = S.window && S.window.exe ? S.window.exe : '';
+  $('lastPoll').textContent = S.last_poll ? ('上次巡检 ' + S.last_poll) : '尚未巡检';
+
+  if (S.running) { nextIn = S.next_in; $('countdown').textContent = fmtSec(nextIn); }
+  else $('countdown').textContent = '已停止';
+
+  // 事件流
+  const ev = S.events || [];
+  $('events').innerHTML = ev.length ? ev.map(e => `
+    <div class="ev ${e.level}">
+      <span class="lv"></span>
+      <span class="t">${esc(e.ts)}</span>
+      <span class="m">${esc(e.msg)}</span>
+    </div>`).join('') : '<div class="empty">等待第一次巡检…</div>';
+
+  // 待处理
+  const pend = S.pending || [];
+  $('pendHint').textContent = pend.length ? pend.length + ' 条待总结' : '全部已处理';
+  $('pending').innerHTML = pend.length ? pend.map(p => `
+    <div class="item ${p.key === selKey ? 'sel' : ''}" data-key="${esc(p.key)}">
+      <div class="tt">
+        <b>${esc(p.title || p.key)}</b>
+        <span>${esc(p.key)}${p.subject ? ' · ' + esc(p.subject) : ''}</span>
+      </div>
+      <span class="tag b">待总结</span>
+    </div>`).join('') : '<div class="empty">暂无待处理内容</div>';
+  document.querySelectorAll('#pending .item').forEach(el => {
+    el.onclick = () => selectPending(el.dataset.key);
+  });
+
+  // 笔记
+  const notes = S.notes || [];
+  $('notes').innerHTML = notes.length ? notes.map(n => `
+    <div class="item" data-doc="${esc(n.docx)}" data-key="${esc(n.key)}" data-missing="${n.missing ? 1 : 0}">
+      <div class="tt">
+        <b>${esc(n.title || n.key)}</b>
+        <span>${esc(n.subject)} · ${n.points} 个知识点 · ${esc(n.when)}${n.missing ? '' : ' · ' + n.size_kb + ' KB'}</span>
+      </div>
+      <span class="tag ${n.missing ? '' : 'g'}">${n.missing ? '文件缺失·点击重建' : 'Word'}</span>
+    </div>`).join('') : '<div class="empty">还没有生成过笔记</div>';
+  document.querySelectorAll('#notes .item').forEach(el => {
+    el.onclick = () => {
+      if (el.dataset.missing === '1') reRender(el.dataset.key, el);
+      else openFile(el.dataset.doc);
+    };
+  });
+
+  // 学科
+  const subs = S.subjects || [];
+  $('subjects').innerHTML = subs.length ? subs.map(s => `
+    <div class="subj" data-subject="${esc(s.name)}">
+      <div class="h">
+        <b>${esc(s.name)}</b>
+        <span>${s.videos} 课次 · ${s.points} 知识点</span>
+      </div>
+      <div class="pts" id="pts-${esc(s.name)}"></div>
+    </div>`).join('') : '<div class="empty">还没有学科</div>';
+  document.querySelectorAll('#subjects .subj').forEach(el => {
+    el.onclick = () => toggleSubject(el.dataset.subject, el);
+  });
+}
+
+let offlineTries = 0;
+async function refresh(){
+  try {
+    S = await api('/api/state');
+    offlineTries = 0;
+    document.body.classList.remove('offline');
+    render();
+  } catch(e){
+    offlineTries++;
+    if (offlineTries >= 2) document.body.classList.add('offline');
+  }
+}
+
+async function selectPending(key){
+  selKey = key;
+  const r = await api('/api/brief?key=' + encodeURIComponent(key));
+  $('briefBox').style.display = 'block';
+  $('briefText').textContent = r.text || '（无简报）';
+  $('briefBox').scrollIntoView({behavior:'smooth', block:'nearest'});
+  $('sumBtn').disabled = false;
+  $('sumBtn').textContent = '生成本地笔记';
+  $('sumHint').textContent = '本地规则引擎：不联网、不耗额度，要点摘录自弹幕与评论';
+  render();
+}
+
+async function doSummary(){
+  if (!selKey) return;
+  const key = selKey;
+  busyKey = key;
+  $('sumBtn').disabled = true;
+  $('sumBtn').textContent = '生成中…';
+  $('sumHint').textContent = '正在采集数据、归类学科、更新地图、渲染 Word…';
+  await api('/api/summarize', {key});
+  const t0 = Date.now();
+  const timer = setInterval(async () => {
+    await refresh();
+    const done = (S.notes || []).some(n => n.key === key);
+    if (done || Date.now() - t0 > 90000) {
+      clearInterval(timer);
+      $('sumBtn').disabled = false;
+      $('sumBtn').textContent = '生成本地笔记';
+      if (done) {
+        $('sumHint').textContent = '已生成，见上方「最近的笔记」，点击可直接打开';
+        selKey = null;
+        $('briefBox').style.display = 'none';
+      } else {
+        $('sumHint').textContent = '生成超时，请查看事件日志';
+      }
+      busyKey = null;
+      render();
+    }
+  }, 1500);
+}
+
+async function toggleSubject(name, el){
+  const box = $('pts-' + name);
+  if (!box) return;
+  if (box.classList.contains('open')) { box.classList.remove('open'); return; }
+  box.innerHTML = '<div class="hint" style="padding:6px 0">读取中…</div>';
+  box.classList.add('open');
+  const d = await api('/api/map?subject=' + encodeURIComponent(name));
+  const rows = [];
+  (d.videos || []).forEach(v => {
+    rows.push(`<div style="margin:8px 0 2px;font-size:12px;color:var(--accent)">${esc(v.title)} <span style="color:#9aa09e">${esc(v.duration||'')}</span></div>`);
+    (v.points || []).forEach(p => {
+      rows.push(`<div class="pt"><i>${esc(p.ts||'—')}</i><span>${esc(p.name)}</span></div>`);
+    });
+  });
+  box.innerHTML = rows.join('') || '<div class="hint">（无知识点）</div>';
+}
+
+async function openFile(path){
+  if (!path) return;
+  const r = await api('/api/open', {path});
+  if (r.error) alert(r.error);
+}
+
+async function reRender(key, el){
+  if (!key) return;
+  const tag = el.querySelector('.tag');
+  if (tag) tag.textContent = '重建中…';
+  const r = await api('/api/render', {key});
+  if (r.error) { alert(r.error); refresh(); return; }
+  const t0 = Date.now();
+  const timer = setInterval(async () => {
+    await refresh();
+    const n = (S.notes || []).find(x => x.key === key);
+    if ((n && !n.missing) || Date.now() - t0 > 20000) clearInterval(timer);
+  }, 1200);
+}
+
+async function setConfig(patch){ S = await api('/api/config', patch); render(); }
+
+$('mainSwitch').onclick = () => setConfig({running: !S.running});
+$('pollBtn').onclick = async () => {
+  $('pollBtn').disabled = true;
+  await api('/api/poll', {});
+  setTimeout(() => { $('pollBtn').disabled = false; refresh(); }, 1200);
+};
+$('autoSum').onchange = e => setConfig({auto_summary: e.target.checked});
+document.querySelectorAll('#seg button').forEach(b => {
+  b.onclick = () => setConfig({interval: Number(b.dataset.s)});
+});
+$('custom').onchange = e => {
+  const v = Math.max(15, Number(e.target.value) || 0);
+  if (v) setConfig({interval: v});
+};
+$('sumBtn').onclick = doSummary;
+
+$('revealBtn').onclick = async () => {
+  const r = await api('/api/reveal', {path: ''});
+  if (r.error) alert(r.error);
+};
+$('quitBtn').onclick = async () => {
+  if (!confirm('退出课程助手？后台巡检会一并停止，重开请双击桌面「课程助手」。')) return;
+  try { await api('/api/quit', {}); } catch (e) {}
+  document.body.innerHTML = '<div style="display:flex;height:100vh;align-items:center;justify-content:center;'
+    + 'flex-direction:column;gap:12px;color:#6b7673;font:14px/1.6 system-ui,\'Microsoft YaHei\'">'
+    + '<div style="font-size:15px;color:#2f3433">课程助手已退出</div>'
+    + '<div style="font-size:12.5px">关闭本窗口即可，下次双击桌面「课程助手」重新启动</div></div>';
+  setTimeout(() => window.close(), 800);
+};
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'r' || e.key === 'R') { if (document.activeElement.tagName !== 'INPUT') $('pollBtn').click(); }
+});
+
+setInterval(() => {
+  if (S && S.running && nextIn > 0) { nextIn--; $('countdown').textContent = fmtSec(nextIn); }
+}, 1000);
+setInterval(refresh, 2000);
+refresh();
+</script>
+</body>
+</html>

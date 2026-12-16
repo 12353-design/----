@@ -1,0 +1,96 @@
+{
+  "videos": {
+    "BV1tJTG6YEgs": {
+      "content_id": "BV1tJTG6YEgs",
+      "bvid": "BV1tJTG6YEgs",
+      "title": "线性表 - 单链表(上) - 定义, 创建(头插法, 尾插法)",
+      "up": "蓝不过海呀",
+      "subject": "计算机",
+      "first_seen": "2026-11-23 22:39:22",
+      "status": "done",
+      "raw": "data/raw/BV1tJTG6YEgs.json",
+      "brief": "data/pending/BV1tJTG6YEgs.md",
+      "docx": "C:\\Users\\admin\\Desktop\\课程助手\\output\\笔记\\计算机\\线性表 - 单链表(上) - 定义, 创建(头插法, 尾插法)_BV1tJTG6YEgs.docx",
+      "summarized_at": "2026-11-23 22:55:13",
+      "points": 10
+    },
+    "BV1REx46NEc4": {
+      "content_id": "BV1REx46NEc4",
+      "bvid": "BV1REx46NEc4",
+      "title": "【全网最全】DeepSeek Harness超详细教程！50分钟吃透DSH，让SuperAgent给你干活！",
+      "up": "Git源宝",
+      "subject": "计算机",
+      "first_seen": "2026-11-23 22:41:35",
+      "status": "done",
+      "raw": "data/raw/BV1REx46NEc4.json",
+      "brief": "data/pending/BV1REx46NEc4.md",
+      "docx": "C:\\Users\\admin\\Desktop\\课程助手\\output\\笔记\\计算机\\【全网最全】DeepSeek Harness超详细教程！50分钟吃透DSH，让SuperAgent给你干活！_BV1REx46NEc4.docx",
+      "summarized_at": "2026-11-23 22:42:12",
+      "points": 10
+    },
+    "BV1CAxaeHEeH": {
+      "content_id": "BV1CAxaeHEeH",
+      "bvid": "BV1CAxaeHEeH",
+      "title": "《高等数学》全程教学视频 2.0版【宋浩老师】 · P1 1 映射",
+      "up": "宋浩老师官方",
+      "subject": "数学",
+      "first_seen": "2026-11-23 22:52:33",
+      "status": "done",
+      "raw": "data/raw/BV1CAxaeHEeH.json",
+      "brief": "data/pending/BV1CAxaeHEeH.md",
+      "docx": "C:\\Users\\admin\\Desktop\\课程助手\\output\\笔记\\数学\\《高等数学》全程教学视频 2.0版【宋浩老师】 · P1 1 映射_BV1CAxaeHEeH.docx",
+      "summarized_at": "2026-11-23 22:53:51",
+      "points": 10
+    },
+    "BV1XRWb6hEKM": {
+      "content_id": "BV1XRWb6hEKM",
+      "bvid": "BV1XRWb6hEKM",
+      "title": "Kimi API Key接入指南：ZCode、DeepSeek Harness、Kimi Code",
+      "up": "跟着小陈玩AI",
+      "subject": "计算机",
+      "first_seen": "2026-11-23 22:56:22",
+      "status": "done",
+      "raw": "data/raw/BV1XRWb6hEKM.json",
+      "brief": "data/pending/BV1XRWb6hEKM.md",
+      "docx": "C:\\Users\\admin\\Desktop\\课程助手\\output\\笔记\\计算机\\Kimi API Key接入指南：ZCode、DeepSeek Harness、Kimi Code_BV1XRWb6hEKM.docx",
+      "summarized_at": "2026-11-23 22:57:08",
+      "points": 1
+    },
+    "BV1XZ4y1S7e1_p32": {
+      "content_id": "BV1XZ4y1S7e1#p32",
+      "bvid": "BV1XZ4y1S7e1",
+      "title": "【浙江大学】C语言入门与进阶 翁恺（全129讲） · P32 4.1.1 循环：有些事情就得用循环才能解决",
+      "up": "农夫CC",
+      "subject": "计算机",
+      "first_seen": "2026-11-26 18:14:42",
+      "status": "done",
+      "raw": "data/raw/BV1XZ4y1S7e1_p32.json",
+      "brief": "data/pending/BV1XZ4y1S7e1_p32.md",
+      "docx": "C:\\Users\\admin\\Desktop\\课程助手\\output\\笔记\\计算机\\【浙江大学】C语言入门与进阶 翁恺（全129讲） · P32 4.1.1 循环：有些事情就得用循环才能解决_BV1XZ4y1S7e1_p32.docx",
+      "summarized_at": "2026-11-26 18:16:00",
+      "points": 10
+    },
+    "BV1Zj1uzHEe3": {
+      "title": "哔哩哔哩 (゜-゜)つロ 干杯~-bilibil",
+      "skipped": true,
+      "reason": "too_short",
+      "seen": "2026-12-01 23:41:10"
+    },
+    "BV1XeaP67EDw": {
+      "content_id": "BV1XeaP67EDw",
+      "bvid": "BV1XeaP67EDw",
+      "title": "𝙋𝙡𝙖𝙮𝙡𝙞𝙨𝙩 | 放假快乐！这𝟰𝟴首是你的专属假期歌单🌙| 放假假期超长氛围感歌单🥳| 假期 旅行 欢快",
+      "up": "星痴_Daily_",
+      "subject": "英语",
+      "first_seen": "2026-12-02 00:42:00",
+      "status": "skipped",
+      "raw": "data/raw/BV1XeaP67EDw.json",
+      "brief": "data/pending/BV1XeaP67EDw.md",
+      "reason": "not_course",
+      "skip_note": "音乐歌单（48首，2:25:43），非课程；学科词表误判为英语",
+      "seen": "2026-12-02 00:43:00"
+    }
+  },
+  "last_patrol": "2026-12-02 00:42:00",
+  "last_finalize": "2026-11-26 18:16:00"
+}

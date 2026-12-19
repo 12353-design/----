@@ -1,0 +1,15 @@
+# 课程文档与内部资料（不提交）
+123/
+方案大纲.md
+*.pdf
+*.docx
+.workbuddy/
+.wbapp_*.genie
+
+# 运行时生成数据
+app/data/store.json
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

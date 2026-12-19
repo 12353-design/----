@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知练 · 把 Word 课件变成可练的题</title>
+<link rel="stylesheet" href="/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+<header class="top"><div class="top-in">
+<div class="logo"><div class="logo-mark">知</div><div>知练<small>把 Word 课件变成可练的题</small></div></div>
+<div class="steps">
+<div class="step on" id="s1"><b>1</b>文档与知识点</div>
+<div class="step" id="s2"><b>2</b>作答练习</div>
+<div class="step" id="s3"><b>3</b>成果报告</div>
+</div>
+</div></header>
+
+<div class="wrap">
+<div class="banner" id="banner">服务端版本：docx 解析、出题配额、判分与落库都在服务端；前端拿不到标准答案。知识点与题目目前由服务端规则生成，正式版替换为 AI 结构化输出。</div>
+
+<section class="view on" id="v1">
+<div class="grid">
+<div>
+<div class="card">
+<h2>导入课件</h2><div class="hint">支持 .docx，按标题层级切分为 chunk</div>
+<div class="drop" id="drop"><div class="ic">↑</div><p>拖入 Word 文档，或点击选择</p><span>.docx · 建议 10 页以内</span></div>
+<input type="file" id="file" accept=".docx" hidden>
+<div class="file-chip" id="fileChip"><span class="dot"></span><span id="fileName"></span></div>
+<div class="parse-log" id="parseLog"></div>
+<div class="btn-row"><button class="btn" id="btnParse" disabled>上传并解析</button><button class="btn ghost sm" id="btnDemo">示例课件</button></div>
+</div>
+<div class="card" style="margin-top:16px">
+<h2>出题设置</h2><div class="hint">题目绑定知识点与原文位置</div>
+<div class="field"><label>题型（可多选）</label><div class="seg" id="segType"><button class="on" data-v="single">单选</button><button class="on" data-v="judge">判断</button><button data-v="short">简答</button></div></div>
+<div class="field"><label>题量</label><div class="seg" id="segCount"><button class="on" data-v="6">6 题</button><button data-v="10">10 题</button><button data-v="15">15 题</button></div></div>
+<div class="field"><label>难度</label><div class="seg" id="segLevel"><button class="on" data-v="基础">基础</button><button data-v="进阶">进阶</button><button data-v="综合">综合</button></div></div>
+<button class="btn block" id="btnGen" style="margin-top:18px" disabled>生成题目，开始练习 →</button>
+</div>
+</div>
+<div>
+<div class="card">
+<div class="kp-head"><h2>知识点卡片</h2><span id="kpCount">尚未导入文档</span><span class="tag ai" style="margin-left:auto">原文可回溯</span></div>
+<div class="kp-list" id="kpList"><div class="empty" style="grid-column:1/-1">上传 .docx 或点击「示例课件」，知识点由服务端解析后返回</div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="view" id="v2">
+<div class="quiz-top"><span class="pill" id="qIdx">第 1 / 6 题</span><div class="prog"><i id="qProg"></i></div><span class="num" id="qScore">已答 0 · 正确 0</span><button class="btn ghost sm" id="btnBack">返回文档页</button></div>
+<div class="qcard" id="qCard"></div>
+<div class="q-actions"><button class="btn" id="btnSubmit">提交答案</button><button class="btn ghost" id="btnNext" style="display:none">下一题 →</button></div>
+</section>
+
+<section class="view" id="v3">
+<div class="stat-row" id="statRow"></div>
+<div class="card">
+<div class="sec-title" style="margin-top:0">薄弱知识点 Top 3</div><div id="weakList"></div>
+<div class="sec-title">各知识点掌握度</div><div id="kpStat"></div>
+<div class="sec-title">错题回顾</div><div id="wrongList"></div>
+<div class="q-actions"><button class="btn" id="btnAgain">再练一次</button><button class="btn ghost" id="btnHome">回到文档页</button></div>
+</div>
+</section>
+
+<div class="foot">知练 · 课程设计可测试版｜接口：POST /api/documents、/api/quiz、/api/attempts，GET /api/report<br>数据落库 data/store.json（对应方案 5 张表）｜运行测试：npm test</div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>
